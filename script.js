@@ -16,6 +16,12 @@ let running = false;
 let frameId;
 let lastTime = -1;
 
+const gestureLabels = {
+    Closed_Fist: "グー ✊",
+    Open_Palm: "パー 🖐️",
+    Victory: "チョキ ✌️"
+};
+
 // AIモデルの準備
 async function setupAI() {
 
@@ -109,7 +115,8 @@ function detectGesture() {
             const gesture = hand.categoryName;
 
             // 認識結果を表示
-            result.textContent = gesture;
+            result.textContent =
+                gestureLabels[gesture] ?? "未認識";
 
             score.textContent =
                 Math.round(hand.score * 100) + "%";
