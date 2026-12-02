@@ -15,6 +15,11 @@ let stream;
 let running = false;
 let frameId;
 let lastTime = -1;
+let player = "";
+let wins = 0;
+let losses = 0;
+let draws = 0;
+const hands = ["グー", "チョキ", "パー"];
 
 const gestureLabels = {
     Closed_Fist: "グー ✊",
@@ -37,6 +42,111 @@ const gestureBackgroundColors = {
     Pointing_Up: "#5900ff",
     ILoveYou: "#ff0059"
 };
+
+function getComputerHand() {
+
+    const index =
+        Math.floor(Math.random() * hands.length);
+
+    return hands[index];
+
+}
+
+function judge(player, computer) {
+
+    if (player === computer) {
+
+        return "あいこ";
+
+    } else if (
+        (player === "グー" && computer === "チョキ") ||
+        (player === "チョキ" && computer === "パー") ||
+        (player === "パー" && computer === "グー")
+    ) {
+
+        return "勝ち";
+
+    } else {
+
+        return "負け";
+
+    }
+
+}
+
+function showScore() {
+
+    document.querySelector("#winCount").textContent = wins;
+    document.querySelector("#loseCount").textContent = losses;
+    document.querySelector("#drawCount").textContent = draws;
+
+}
+
+function updateScore(outcome) {
+
+    if (outcome === "勝ち") {
+
+        wins++;
+
+    } else if (outcome === "負け") {
+
+        losses++;
+
+    } else if (outcome === "あいこ") {
+
+        draws++;
+
+    }
+
+    showScore();
+
+}
+
+function playGame() {
+
+    if (player === "") {
+
+        alert("グー・チョキ・パーを出してください");
+
+        return;
+
+    }
+
+    const computer = getComputerHand();
+    const outcome = judge(player, computer);
+
+    document.querySelector("#computerHand").textContent = computer;
+    document.querySelector("#battleResult").textContent = outcome;
+
+    updateScore(outcome);
+
+}
+
+
+function updatePlayer(gesture) {
+
+    if (gesture === "Closed_Fist") {
+
+        player = "グー";
+
+    } else if (gesture === "Victory") {
+
+        player = "チョキ";
+
+    } else if (gesture === "Open_Palm") {
+
+        player = "パー";
+
+    } else {
+
+        player = "";
+
+    }
+    document.querySelector("#playerHand").textContent =
+        player || "未認識";
+
+}
+
 
 // AIモデルの準備
 async function setupAI() {
@@ -130,6 +240,9 @@ function detectGesture() {
 
             const gesture = hand.categoryName;
 
+            updatePlayer(gesture);
+
+
             // 認識結果を表示
             result.textContent =
                 gestureLabels[gesture] ?? "未認識";
@@ -145,6 +258,7 @@ function detectGesture() {
             result.textContent = "未認識";
             score.textContent = "";
             document.body.style.backgroundColor = defaultBackgroundColor;
+            updatePlayer("");
 
         }
 
@@ -172,6 +286,7 @@ function stopCamera() {
     score.textContent = "";
     status.textContent = "カメラ停止中";
     document.body.style.backgroundColor = defaultBackgroundColor;
+    updatePlayer("");
 
     startButton.disabled = false;
     stopButton.disabled = true;
@@ -180,5 +295,49 @@ function stopCamera() {
 
 startButton.addEventListener("click", startCamera);
 stopButton.addEventListener("click", stopCamera);
+
+document.querySelector("#battleButton")
+    .addEventListener("click", playGame);
+
+document.querySelector("#resetScore")
+    .addEventListener("click", function () {
+
+        wins = 0;
+        losses = 0;
+        draws = 0;
+
+        showScore();
+
+        document.querySelector("#computerHand").textContent = "未選択";
+        document.querySelector("#battleResult").textContent = "対戦待ち";
+
+    });
+
+document.querySelector("#testRock")
+    .addEventListener("click", function () {
+
+        if (running) return;
+
+        updatePlayer("Closed_Fist");
+
+    });
+
+document.querySelector("#testScissors")
+    .addEventListener("click", function () {
+
+        if (running) return;
+
+        updatePlayer("Victory");
+
+    });
+
+document.querySelector("#testPaper")
+    .addEventListener("click", function () {
+
+        if (running) return;
+
+        updatePlayer("Open_Palm");
+
+    });
 
 stopButton.disabled = true;
