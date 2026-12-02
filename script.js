@@ -19,7 +19,11 @@ let lastTime = -1;
 const gestureLabels = {
     Closed_Fist: "グー ✊",
     Open_Palm: "パー 🖐️",
-    Victory: "チョキ ✌️"
+    Victory: "チョキ ✌️",
+    Thumb_Up: "グッド 👍",
+    Thumb_Down: "バッド 👎",
+    Pointing_Up: "This 👆",
+    ILoveYou: "Love 💛"
 };
 
 // AIモデルの準備
