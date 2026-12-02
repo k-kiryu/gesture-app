@@ -26,6 +26,18 @@ const gestureLabels = {
     ILoveYou: "Love 💛"
 };
 
+const defaultBackgroundColor = "#fff";
+
+const gestureBackgroundColors = {
+    Closed_Fist: "#ff0019",
+    Open_Palm: "#008cff",
+    Victory: "#00ff08",
+    Thumb_Up: "#ffe600",
+    Thumb_Down: "#ff9900",
+    Pointing_Up: "#5900ff",
+    ILoveYou: "#ff0059"
+};
+
 // AIモデルの準備
 async function setupAI() {
 
@@ -122,6 +134,9 @@ function detectGesture() {
             result.textContent =
                 gestureLabels[gesture] ?? "未認識";
 
+            document.body.style.backgroundColor =
+                gestureBackgroundColors[gesture] ?? defaultBackgroundColor;
+
             score.textContent =
                 Math.round(hand.score * 100) + "%";
 
@@ -129,6 +144,7 @@ function detectGesture() {
 
             result.textContent = "未認識";
             score.textContent = "";
+            document.body.style.backgroundColor = defaultBackgroundColor;
 
         }
 
@@ -155,6 +171,7 @@ function stopCamera() {
     result.textContent = "未認識";
     score.textContent = "";
     status.textContent = "カメラ停止中";
+    document.body.style.backgroundColor = defaultBackgroundColor;
 
     startButton.disabled = false;
     stopButton.disabled = true;

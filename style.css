@@ -3,6 +3,7 @@ body {
     text-align: center;
     background-color: #f0f4f8;
     padding: 20px;
+    transition: background-color 0.3s ease;
 }
 
 video {
