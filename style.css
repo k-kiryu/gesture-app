@@ -1,11 +1,16 @@
+/* ページ全体の見た目 */
 body {
-    font-family: sans-serif;
+    font-family: system-ui, sans-serif;
     text-align: center;
     background-color: #f0f4f8;
-    padding: 20px;
+    color: #1f2937;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
     transition: background-color 0.3s ease;
 }
 
+/* カメラ映像 */
 video {
     width: 100%;
     max-width: 480px;
@@ -14,14 +19,65 @@ video {
     transform: scaleX(-1);
 }
 
+/* AIが認識したジェスチャー */
 #result {
     font-size: 36px;
     color: #1565c0;
 }
 
+/* すべてのボタンの基本デザイン */
 button {
+    border: 0;
+    border-radius: 8px;
+    background: #777;
+    color: #fff;
     padding: 12px 20px;
     margin: 5px;
     font-size: 16px;
-    cursor: pointer;
+}
+
+
+/* カメラ起動中など、押せないボタン */
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+/* じゃんけんゲームとテストモードの表示エリア */
+#game,
+#testMode {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* プレイヤーとコンピューター、スコアを横並びにする */
+.battle,
+.scores {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* プレイヤーとコンピューターの手を表示する枠 */
+.battle > div {
+    min-width: 180px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #ccc;
+}
+
+/* プレイヤーとコンピューターの手の文字 */
+#playerHand,
+#computerHand {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* 対戦結果の文字 */
+#battleResult {
+    color: #000;
 }

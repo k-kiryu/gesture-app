@@ -1,8 +1,3 @@
-import {
-    GestureRecognizer,
-    FilesetResolver
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs";
-
 const camera = document.querySelector("#camera");
 const result = document.querySelector("#result");
 const score = document.querySelector("#score");
@@ -10,6 +5,8 @@ const status = document.querySelector("#status");
 const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
 
+let GestureRecognizer;
+let FilesetResolver;
 let recognizer;
 let stream;
 let running = false;
@@ -20,6 +17,7 @@ let wins = 0;
 let losses = 0;
 let draws = 0;
 const hands = ["グー", "チョキ", "パー"];
+const testButtons = document.querySelectorAll("#testMode button");
 
 const gestureLabels = {
     Closed_Fist: "グー ✊",
@@ -147,9 +145,26 @@ function updatePlayer(gesture) {
 
 }
 
+function setTestButtonsDisabled(disabled) {
+
+    testButtons.forEach(button => {
+        button.disabled = disabled;
+    });
+
+}
 
 // AIモデルの準備
 async function setupAI() {
+
+    if (!GestureRecognizer || !FilesetResolver) {
+
+        const visionTasks = await import(
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs"
+        );
+
+        ({ GestureRecognizer, FilesetResolver } = visionTasks);
+
+    }
 
     const vision =
         await FilesetResolver.forVisionTasks(
@@ -200,6 +215,7 @@ async function startCamera() {
 
         lastTime = -1;
         running = true;
+        setTestButtonsDisabled(true);
 
         status.textContent = "カメラ起動中";
         stopButton.disabled = false;
@@ -287,6 +303,7 @@ function stopCamera() {
     status.textContent = "カメラ停止中";
     document.body.style.backgroundColor = defaultBackgroundColor;
     updatePlayer("");
+    setTestButtonsDisabled(false);
 
     startButton.disabled = false;
     stopButton.disabled = true;
@@ -341,3 +358,4 @@ document.querySelector("#testPaper")
     });
 
 stopButton.disabled = true;
+setTestButtonsDisabled(false);
